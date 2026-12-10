@@ -45,12 +45,13 @@ It still waits for you before anything that cannot be undone.
 Type `/orchestrator:bug-me-not` (plugin install), or tell Claude to use it before asking you anything. It works in
 any session, with or without the orchestrator. Each question is sorted into one of three tiers:
 
-1. **Decide itself** when there is a sensible default that is easy to undo.
+1. **Decide itself** when there is a sensible, conventional or easily undone default.
 2. **Panel** for a real judgment call. Three judges with different lenses check the facts and vote. A 3-0 vote is
    carried out. A 2-1 split goes to a fourth agent, the arbitrator, who either carries out the majority's answer or
    passes the question to you.
-3. **Ask you** about your own preferences, facts only you know, and approvals (deletions, pushes, sent messages,
-   purchases). A panel never gives consent for you.
+3. **Ask you** about your own preferences, facts only you know, anything the arbitrator will not carry out, and
+   approvals (sending messages, publishing, purchases, deletions, pushes, credentials, permissions, anything that
+   cannot be undone or that others will see). A panel never gives consent for you.
 
 Every decision it took without you is listed in the closing summary, so you can overrule it.
 
@@ -75,6 +76,7 @@ Every decision it took without you is listed in the closing summary, so you can 
 | `SKILL.md` | The skill itself: start up, role, message routing, task-list rules, briefs, models, reporting, anti-patterns, continuous mode. |
 | `references/agent-prompt-template.md` | Fill-in template for agent briefs. |
 | `references/exclusive-resource-protocol.md` | One-owner rules, queueing, handoff messages, deadlock handling. |
+| `skills/guess/SKILL.md` | Guess mode: the differences from the orchestrator when it never waits for answers. |
 | `skills/bug-me-not/SKILL.md` | Bug-me-not: three tiers for questions, the judge panel, the arbitrator, and reporting. |
 
 ## Requirements and limits

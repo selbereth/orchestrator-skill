@@ -139,7 +139,8 @@ tell it to stop and release anything it owns (a file region, a resource), and sp
 its final report. Put that report in the new brief, saying which of its edits to keep or revert. Say in `PLAN.md`
 and in your report to the user which steps went to Sonnet and why. Go back to Haiku for the next newly spawned
 step; a step that started on Sonnet, or was bumped before, stays on Sonnet. A step that clearly needs reasoning
-across many files may start on Sonnet; note why in `PLAN.md`. The planning agent always runs on Sonnet.
+across many files may start on Sonnet; note why in `PLAN.md`. The planning agent always runs on Sonnet, and so do
+the judges and the arbitrator of the bug-me-not skill.
 
 A user correction of the approach is not a failure; send it to the same agent (section 3). An attempt fails when
 the agent reports failure, or when its claimed fix is still wrong after one correction (section 8). After two

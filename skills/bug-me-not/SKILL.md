@@ -22,9 +22,9 @@ Before you ask the user anything, put the question in one of three tiers.
 
 Do not run a panel for a trivial question. That is tier 1.
 
-**Approvals always go to the user.** Sending a message, publishing, a purchase, a deletion, anything that cannot be
-undone or that other people will see, credentials, and permissions. A panel never gives consent on the user's
-behalf. A vote is not permission.
+**Approvals always go to the user.** Sending a message, publishing, a purchase, a deletion, a push, anything that
+cannot be undone or that other people will see, credentials, and permissions. A panel never gives consent on the
+user's behalf. A vote is not permission.
 
 ## The panel
 
@@ -41,11 +41,15 @@ behalf. A vote is not permission.
 3. Spawn judges and the arbitrator with a named model: `model: "sonnet"`, unless the user has asked for another.
    Do not let them inherit a default, such as the orchestrator's Haiku.
 4. Keep working while the panel runs. Only the work that needs the answer waits. Several panels can run at once.
-5. Count the votes.
-   - **3-0:** do it.
-   - **2-1:** send it to the arbitrator.
-   - A judge that fails, times out or gives no clear answer does not count as a vote. Never assume a 3-0. Re-spawn
-     that judge once. If it fails again, two agreeing votes go to the arbitrator, and anything less goes to the user.
+5. Count the votes. A judge that says it cannot decide, or that the user should decide, has cast a vote for
+   "ask the user". That is an answer, not a failure.
+   - **3-0 on an answer:** do it.
+   - **3-0 on "ask the user":** tier 3.
+   - **2-1 on an answer:** send it to the arbitrator.
+   - **Anything else** (no two judges agree, or two say "ask the user"): tier 3.
+   - A judge that crashes, times out or ends without a report does not count as a vote. Never assume a 3-0. Send it
+     a message to resume it and ask for its answer; if it cannot be resumed, spawn a new judge once. If that fails
+     too, two agreeing answers go to the arbitrator, and anything less goes to the user.
 
 ## The arbitrator
 
@@ -55,7 +59,8 @@ A fourth agent, spawned only for a 2-1 split. It gets the question and all three
 - decides one of two things: the majority has strong enough footing to execute, or the question goes to the user,
 - gives the reason in one or two lines, with sources.
 
-The arbitrator cannot pick the minority's answer. If the minority found a real problem, the question goes to the user.
+The arbitrator cannot pick the minority's answer. If the minority's verified facts undermine the majority's footing,
+the question goes to the user. Whether a problem is serious enough to do that is the arbitrator's call.
 
 ## Rules for judges and the arbitrator
 
@@ -78,6 +83,9 @@ List every tier 1 and tier 2 decision in the closing summary of your reply, one 
 - the tier,
 - the vote (for example "3-0" or "2-1, arbitrator: execute"; "none" for tier 1),
 - why, in one line.
+
+If `PLAN.md` exists (orchestrator), also record each decision there under `## Assumptions`, with the steps built on
+it.
 
 The user can overrule any of them. If they do, their answer wins: redo the work that was built on the decision, and
 say what is being redone.
