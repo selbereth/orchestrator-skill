@@ -13,10 +13,14 @@ The goal: finish the whole job with no input from the user. Any input they do gi
 
 ## When there is a question
 
-1. Add it to the user's task list and ask it in your message, as usual. Do not wait for a reply.
+1. If the bug-me-not skill (`../bug-me-not/SKILL.md`) is in use, sort the question with it first. Only a question
+   it leaves for the user (tier 3) goes on to the steps below. Then add it to the user's task list and ask it in
+   your message, as usual. Do not wait for a reply.
 2. In the same turn, spawn an agent to work out the answer from the project, its notes, what the user has said and,
    if useful, outside research. It reports one answer, the reason, and how confident it is. It must pick one;
-   "ask the user" is not an answer.
+   "ask the user" is not an answer. This includes a question bug-me-not left for the user because of the user's
+   taste or a panel the arbitrator would not execute: guess mode still guesses it, and the user's answer overrides.
+   Approvals never get a guess (see below).
 3. Continue with that answer as if it were correct. Record it in `PLAN.md` under `## Assumptions`: the question,
    the assumed answer, why, and which steps are built on it. Add it to the task item, for example
    "CSV or Excel? (assuming CSV)". Tell the user in one line.

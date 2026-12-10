@@ -92,7 +92,8 @@ choices to make, approvals, and actions only they can take. **Never put agent wo
 Each item goes through three stages:
 
 1. **Open.** Create it the moment you need something from the user. Write it as a question that makes sense on its
-   own ("Should the export be CSV or Excel?"). Also ask it in your message.
+   own ("Should the export be CSV or Excel?"). Also ask it in your message. If the bug-me-not skill
+   (`skills/bug-me-not/SKILL.md`) is in use, sort the question with it first and add only what it leaves for the user.
 2. **Checked off.** As soon as the user answers, mark it completed, record the answer in `PLAN.md` on the steps it
    affects, and pass it to the agent doing that work.
 3. **Removed.** When the sub-agent finishes the work that depended on the answer, delete the item (TaskUpdate with
@@ -138,7 +139,8 @@ tell it to stop and release anything it owns (a file region, a resource), and sp
 its final report. Put that report in the new brief, saying which of its edits to keep or revert. Say in `PLAN.md`
 and in your report to the user which steps went to Sonnet and why. Go back to Haiku for the next newly spawned
 step; a step that started on Sonnet, or was bumped before, stays on Sonnet. A step that clearly needs reasoning
-across many files may start on Sonnet; note why in `PLAN.md`. The planning agent always runs on Sonnet.
+across many files may start on Sonnet; note why in `PLAN.md`. The planning agent always runs on Sonnet, and so do
+the judges and the arbitrator of the bug-me-not skill.
 
 A user correction of the approach is not a failure; send it to the same agent (section 3). An attempt fails when
 the agent reports failure, or when its claimed fix is still wrong after one correction (section 8). After two
