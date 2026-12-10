@@ -40,6 +40,20 @@ Type `/orchestrator:guess` (plugin install). It works like the orchestrator but 
 the answer to each question and work continues on that guess. Answer whenever you like and your answer replaces it.
 It still waits for you before anything that cannot be undone.
 
+## Bug-me-not
+
+Type `/orchestrator:bug-me-not` (plugin install), or tell Claude to use it before asking you anything. It works in
+any session, with or without the orchestrator. Each question is sorted into one of three tiers:
+
+1. **Decide itself** when there is a sensible default that is easy to undo.
+2. **Panel** for a real judgment call. Three judges with different lenses check the facts and vote. A 3-0 vote is
+   carried out. A 2-1 split goes to a fourth agent, the arbitrator, who either carries out the majority's answer or
+   passes the question to you.
+3. **Ask you** about your own preferences, facts only you know, and approvals (deletions, pushes, sent messages,
+   purchases). A panel never gives consent for you.
+
+Every decision it took without you is listed in the closing summary, so you can overrule it.
+
 ## What it does
 
 - Sorts every message into one of these: new work, a correction to running work, a question, a status request, or a
@@ -61,6 +75,7 @@ It still waits for you before anything that cannot be undone.
 | `SKILL.md` | The skill itself: start up, role, message routing, task-list rules, briefs, models, reporting, anti-patterns, continuous mode. |
 | `references/agent-prompt-template.md` | Fill-in template for agent briefs. |
 | `references/exclusive-resource-protocol.md` | One-owner rules, queueing, handoff messages, deadlock handling. |
+| `skills/bug-me-not/SKILL.md` | Bug-me-not: three tiers for questions, the judge panel, the arbitrator, and reporting. |
 
 ## Requirements and limits
 

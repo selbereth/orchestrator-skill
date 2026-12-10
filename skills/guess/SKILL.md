@@ -16,7 +16,8 @@ The goal: finish the whole job with no input from the user. Any input they do gi
 1. Add it to the user's task list and ask it in your message, as usual. Do not wait for a reply.
 2. In the same turn, spawn an agent to work out the answer from the project, its notes, what the user has said and,
    if useful, outside research. It reports one answer, the reason, and how confident it is. It must pick one;
-   "ask the user" is not an answer.
+   "ask the user" is not an answer. If the bug-me-not skill (`../bug-me-not/SKILL.md`) is in use, it settles the
+   question first, and only a question it leaves for the user gets this agent.
 3. Continue with that answer as if it were correct. Record it in `PLAN.md` under `## Assumptions`: the question,
    the assumed answer, why, and which steps are built on it. Add it to the task item, for example
    "CSV or Excel? (assuming CSV)". Tell the user in one line.

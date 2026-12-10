@@ -92,7 +92,8 @@ choices to make, approvals, and actions only they can take. **Never put agent wo
 Each item goes through three stages:
 
 1. **Open.** Create it the moment you need something from the user. Write it as a question that makes sense on its
-   own ("Should the export be CSV or Excel?"). Also ask it in your message.
+   own ("Should the export be CSV or Excel?"). Also ask it in your message. If the bug-me-not skill
+   (`skills/bug-me-not/SKILL.md`) is in use, sort the question with it first and add only what it leaves for the user.
 2. **Checked off.** As soon as the user answers, mark it completed, record the answer in `PLAN.md` on the steps it
    affects, and pass it to the agent doing that work.
 3. **Removed.** When the sub-agent finishes the work that depended on the answer, delete the item (TaskUpdate with
