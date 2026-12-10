@@ -6,7 +6,7 @@ as a whole, a GUI with focus, or a remote session with one login.
 
 ## Principles
 
-1. **One owner.** Exactly one agent holds the resource at a time. Name the owner in the orchestrator's task list
+1. **One owner.** Exactly one agent holds the resource at a time. Name the owner in the orchestrator's `PLAN.md`
    (for example "game: owned by agent `game-runner`, since 14:02").
 2. **Others queue, they do not poll.** A waiting agent does not loop on the resource. The orchestrator tells it
    "queued behind game-runner, you will get a handoff message" and the agent stops, or does non-resource work.
