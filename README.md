@@ -34,6 +34,12 @@ git clone https://github.com/selbereth/orchestrator-skill ~/.claude/skills/orche
 - Say "stop looping" (or just "stop" while looping) to end the loop but keep the orchestrator.
 - Say "stop orchestrating" to end it. Running agents stop at a safe point and you get a summary of what is still open.
 
+## Guess mode
+
+Type `/orchestrator:guess` (plugin install). It works like the orchestrator but never waits for you: an agent guesses
+the answer to each question and work continues on that guess. Answer whenever you like and your answer replaces it.
+It still waits for you before anything that cannot be undone.
+
 ## What it does
 
 - Sorts every message into one of these: new work, a correction to running work, a question, a status request, or a

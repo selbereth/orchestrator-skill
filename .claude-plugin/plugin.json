@@ -5,6 +5,7 @@
     "name": "selbereth"
   },
   "skills": [
-    "./"
+    "./",
+    "./skills/guess"
   ]
 }
