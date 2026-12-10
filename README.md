@@ -51,8 +51,8 @@ It still waits for you before anything that cannot be undone.
 - Writes a self-contained brief for each agent: the goal, paths, rules, deliverable, checks, and a capped report.
 - Runs code-only agents in parallel. Runs agents that share one exclusive resource (a game, a device, a database)
   one at a time, with handoffs.
-- Does no work in the main thread. It only answers directly when it can do so immediately.
-- Has a second agent check what agents claim before passing it on, and keeps "verified live" separate from "compile only".
+- Delegates the work, but reads files and checks results itself when that is quick.
+- Checks what agents claim, once, before passing it on, and keeps "verified live" separate from "compile only".
 
 ## Files
 

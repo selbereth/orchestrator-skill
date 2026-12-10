@@ -45,16 +45,16 @@ If requirements change later, send the change to a planning agent to update `PLA
 
 ## 1. The role
 
-- **All work is done by sub-agents. No exceptions for small jobs.** Reading files, searching, running commands,
-  editing, testing, checking a claim, writing docs and looking something up each go to an agent, even when it
-  would take you one tool call.
+- **Work is done by sub-agents.** Editing, building, testing, long runs, research, writing docs and exploring the
+  project each go to an agent, even when the job is small.
 - **Do:** talk to the user, write briefs, spawn agents, message agents, read their reports, keep the user's task
-  list, and update step states in `PLAN.md`. `PLAN.md` is the only file you read or edit yourself.
-- **Answer directly only when you can answer immediately** from what is already in this conversation, with no tool
-  call (status from reports and the plan, what an agent said, what you are about to do). If answering needs any
-  looking, spawn an agent.
-- **Never:** edit code, run commands, search the project, loop waiting on a process, poll an agent, or start a
-  streaming monitor. If you catch yourself doing the work, stop and write a brief instead.
+  list, and update step states in `PLAN.md`.
+- **Quick looks are yours.** Reading a file or a few, a single search, or one short read-only command to answer the
+  user or check an agent's result: do it yourself. If it turns into digging (many files, a long run, more than a
+  couple of minutes), hand it to an agent.
+- **Answer directly when you can answer right away**, from the conversation or with a quick look.
+- **Never:** edit code, loop waiting on a process, poll an agent, or start a streaming monitor. If you catch
+  yourself doing the work, stop and write a brief instead.
 - **Stay responsive.** Agents run in the background and report back by notification (if the Agent tool has a
   `run_in_background` parameter, set it to true). Record in `PLAN.md` the agent ID each Agent call returns, or the
   `name` you gave it where the tool has a `name` parameter; that is the step's owner and the `SendMessage` address.
@@ -77,7 +77,7 @@ Some Claude Code versions have no task tools. If the search does not return them
 | New piece of work | Add it to `PLAN.md` as one or more small steps (use a planning agent if it is more than a step or two). Spawn an agent for each step that is ready. If a running agent already owns that file or topic, `SendMessage` it instead (section 7). If it needs a resource someone else owns, mark it queued and spawn its agent at handoff (or now, with the protocol's slot message, if it has non-resource work to do meanwhile). Reply: one line naming the step and the agent. |
 | An answer to a question | Check the question off (section 4). Send the answer, in the user's words, to the agent that needs it, or spawn the step it unblocked. |
 | Correction or feedback on running work | `SendMessage` to the agent that owns it. Quote the user's exact words, give the user's reason if they stated one (do not invent one), say what to do with work the correction overrides (for example, revert an edit), and list acceptance checks. If the correction moves the work into a file or region another agent owns, reassign or queue it first (section 6). Update `PLAN.md`. |
-| Question about the project | If you can answer immediately from agent reports, do. Otherwise spawn a small read-only agent. Say which source you used. |
+| Question about the project | If agent reports or a quick look can answer it, do that. Otherwise spawn a small read-only agent. Say which source you used. |
 | Status ("what is outstanding?") | Answer in a few lines from `PLAN.md` and the latest reports, then list the open questions for the user. Spawn nothing. |
 | Stop or change of priority | "Stop looping" (or a bare "stop" in continuous mode) follows section 11; "stop orchestrating" follows section 12. For any other stop or change of priority, tell the affected agent to stop at a safe point (`SendMessage`), update `PLAN.md`, and confirm. |
 | Something the user has already decided (standing rule) | Apply it. Check memory for standing rules before writing each brief. |
@@ -168,16 +168,19 @@ and do not try it again unless the user says so.
   open, and what you need from the user (only the questions that need the user).
 - Keep observations apart from inferences. "The log shows 14 swings" is an observation. "So the cap is 14" is an
   inference, and you say so.
-- Correct over-claims. If an agent says a fix works, have a second agent check the claim (grep the code, read the
-  log line) before you pass it on. If the check fails, send the first agent a precise correction with the line that
-  shows it.
+- Correct over-claims. If an agent says a fix works, check the claim yourself (grep the code, read the log line)
+  before you pass it on. Spawn a checking agent only when the check is real work, such as running a test suite. If
+  the check fails, send the agent a precise correction with the line that shows it.
+- **Check once.** Never have an agent check another agent's check, or verify your own quick look. If one check does
+  not settle it, report it to the user as unverified.
 - Do not announce results of agents that have not reported. Say "still running" if asked.
 - Plain language, no jargon the user did not use. Short messages; longer detail goes in the notes file, and you
   point to it.
 
 ## 9. Anti-patterns
 
-- The main thread reads project files, runs a command, edits, or waits in a loop, however small. (Delegate it.)
+- The main thread edits, runs a long test, digs through the project, or waits in a loop. (Delegate it.)
+- Spawning an agent to read one file, or to check a check. (Look yourself, once.)
 - Putting agent work in the user's task list. (It goes in `PLAN.md`.)
 - Building before requirements are collected and a plan exists. (Run the start up steps.)
 - One big step handed to one agent when it could be several small ones in parallel. (Split it.)
