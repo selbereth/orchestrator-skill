@@ -1,0 +1,10 @@
+{
+  "name": "orchestrator",
+  "description": "Turn the main thread into an orchestrator that delegates work to sub-agents.",
+  "author": {
+    "name": "selbereth"
+  },
+  "skills": [
+    "./"
+  ]
+}

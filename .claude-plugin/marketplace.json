@@ -1,0 +1,14 @@
+{
+  "name": "selbereth",
+  "owner": {
+    "name": "selbereth"
+  },
+  "description": "Claude plugins by selbereth",
+  "plugins": [
+    {
+      "name": "orchestrator",
+      "source": "./",
+      "description": "Turn the main thread into an orchestrator that delegates work to sub-agents."
+    }
+  ]
+}
