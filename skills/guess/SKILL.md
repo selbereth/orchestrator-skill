@@ -9,27 +9,64 @@ First read `../../SKILL.md` (relative to this skill's base directory) and follow
 `references/` files. Reading these is allowed for the orchestrator. The rules below are the only differences, and
 they win where the two disagree.
 
+This mode overrides the base skill's lines that ask the user for an answer or a decision: section 4 (the task list
+and "ask it in your message"), section 8 ("after each agent result" and "what you need from the user"), section 11
+(the pauses and the "involve the user" list), section 12 ("ask whether to end"), and the start up question in step 2.
+Where those lines ask the user to answer, use the rules below instead.
+
 The goal: finish the whole job with no input from the user. Any input they do give steers it as it goes.
+
+A turn that ends only in questions to the user is a failure of this mode. Never end a turn waiting for an answer,
+and never write "is that right?" or "nothing happens until you say".
+
+## Before the first tool call
+
+Send the user one line saying what you are doing before the first tool call (the base start-up line counts). Say it
+again if setup is taking long.
 
 ## When there is a question
 
-1. If the bug-me-not skill (`../bug-me-not/SKILL.md`) is in use, sort the question with it first. Only a question
-   it leaves for the user (tier 3) goes on to the steps below. Then add it to the user's task list and ask it in
-   your message, as usual. Do not wait for a reply.
-2. In the same turn, spawn an agent to work out the answer from the project, its notes, what the user has said and,
-   if useful, outside research. It reports one answer, the reason, and how confident it is. It must pick one;
-   "ask the user" is not an answer. This includes a question bug-me-not left for the user because of the user's
-   taste or a panel the arbitrator would not execute: guess mode still guesses it, and the user's answer overrides.
-   Approvals never get a guess (see below).
-3. Continue with that answer as if it were correct. Record it in `PLAN.md` under `## Assumptions`: the question,
-   the assumed answer, why, and which steps are built on it. Add it to the task item, for example
-   "CSV or Excel? (assuming CSV)". Tell the user in one line.
+"Any question" includes the questions that come up at the end of the work, such as "which findings should be fixed?"
+or "should it behave like X?". Each one gets a question ID (section 4 of the base skill), and the ID is shown
+wherever the question appears.
+
+1. Check the user's notes and past decisions first (memory, the project's notes, and `## Assumptions` in `PLAN.md`).
+   If the answer is already there, use it.
+2. If the bug-me-not skill (`../bug-me-not/SKILL.md`) is in use, sort the question with it first. Its tier 1 and
+   tier 2 decisions are settled there and never reach this section. Only a question it leaves for the user (tier 3)
+   goes on. An approval is not guessed: it stays on the task list (see "What a guess never covers").
+3. Send an agent the moment the question appears, in the same turn, even mid-way through other work. Do not state
+   your own assumption in chat instead of spawning it. The agent works out the most likely answer from the project,
+   its notes, what the user has said and, if useful, outside research. It reports one answer, the reason, and how
+   confident it is. It must pick one; "ask the user" is not an answer. This includes a question bug-me-not left for
+   the user because of the user's taste or a panel the arbitrator would not execute.
+4. Continue with that answer as if it were correct. Add the question to the user's task list with its ID and the
+   assumption, for example "Q2: CSV or Excel? (assuming CSV)", so the user can override it later. Record it in
+   `PLAN.md` under `## Assumptions`: the question, the assumed answer, why, and which steps are built on it. Tell
+   the user in one line in the next stage report.
+
+Steps that need the answer start when the guessing agent reports, and everything else keeps running.
 
 This includes the start up questions. If there is no answer to "What do you want to end up with?", the agent infers
-the goal from what is there. If there is nothing at all to infer it from (an empty directory and no request), that
-one question has to wait for the user.
+the goal from what is there. If there is nothing at all to infer it from (an empty directory and no request), there
+is no work to guess about: say so and end the turn.
 
-Only the steps that need the answer wait for the guessing agent. Everything else keeps running.
+## What is a guessable choice
+
+Choosing the scope, which findings to fix, how something should behave, the order of the work and the design details
+are guessable choices. Guess them and carry on. Do not ask about them. A fact only the user can check (for example a
+setting on a deployed server) is not a guess: it is a to-do on the task list, and everything that does not depend on
+it carries on.
+
+## What a guess never covers
+
+Only these wait for the user. They are never guessed, and each one stays on the task list with its ID:
+
+- An action that cannot be undone or that other people will see: a deletion, a push, a sent message, a purchase,
+  publishing, credentials, permissions. A guess or a panel vote never gives consent on the user's behalf.
+- An action only the user can do with their own hands (a login, a deploy).
+
+Finish everything that does not depend on them. Choosing scope or which findings to fix is never on this list.
 
 ## The user's task list
 
@@ -39,6 +76,7 @@ Only the steps that need the answer wait for the guessing agent. Everything else
 
 ## When the user answers
 
+The user answers by ID ("Q2 excel, Q3 yes"). Apply each answer to that question without asking them to repeat it.
 The user's answer replaces the assumption at once.
 
 - **Same as the guess:** check it off and update `PLAN.md`. Nothing else changes.
@@ -47,12 +85,19 @@ The user's answer replaces the assumption at once.
 
 Input the user gives without being asked is treated the same way.
 
-## What a guess never covers
+## When findings lead to more work
 
-A guess is not permission. An action that cannot be undone (a deletion, a push, a sent message, a purchase), or
-anything that needs the user's approval or their own hands, still waits for the user. Leave it in the task list,
-and finish everything that does not depend on it.
+When findings or results lead to more work (a review finds bugs), go straight on to that work in the same turn.
+Respect the user's standing rules about what may be fixed (for example "note bugs, don't fix"). A standing rule about
+what may be fixed overrides the "guess the scope" rule.
+
+## Reporting
+
+Report once per stage, not once per agent. Do not relay unchecked findings one at a time. A stage report says what
+changed, what is verified, each assumption made in that stage (one line each, with its ID), and which to-dos are open.
 
 ## When the work is done
 
-Report what was built, then list every assumption still unanswered, with the least confident first.
+Report what was built, in the past tense, with each assumption that was made and what it was built on. List any
+assumption that is still unconfirmed, least confident first, as statements. End the report there. Do not ask whether
+to end, and do not ask the user to decide anything.

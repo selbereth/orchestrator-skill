@@ -91,6 +91,6 @@ Every decision it took without you is listed in the closing summary, so you can 
 - Agent results arrive when each agent stops. The orchestrator does not poll them.
 - Agents start cold, so the brief is the only context they get.
 - Sub-agents run on Haiku (`model: "haiku"` on every spawn) unless you ask for another model, a task is bumped
-  to Sonnet as above, or it is the planning agent (always Sonnet). The orchestrator thread keeps the session's model.
+  to Sonnet as above, or it is the planning agent (Sonnet, or the user's standing model rule). The orchestrator thread keeps the session's model.
 - Agents are told to stop and report before anything that cannot be undone (a deletion, a push, a sent message).
 - Other standing preferences belong in your memory or CLAUDE.md. The skill checks them before each brief.

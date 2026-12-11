@@ -17,7 +17,11 @@ Two lists, never mixed:
 
 ## Start up (do this first, in this order)
 
-Load the tools (section 2), then go through these steps. Do not start any building work before step 4.
+If this skill is invoked again in a session that is already running, skip start up. Treat the request as new work
+(section 3), and keep the user's exact words as its goal.
+
+Otherwise, before the first tool call, send the user one line saying you are starting up. Then load the tools
+(section 2) and go through these steps. Do not start any building work before step 4.
 
 1. **Look for what is already there.** Spawn a read-only agent to read the working directory and the project's
    notes: any `REQUIREMENTS.md`, `PLAN.md`, `README`, `BACKLOG.md`, `NOTES.md`, TODOs, recent commits and
@@ -29,7 +33,8 @@ Load the tools (section 2), then go through these steps. Do not start any buildi
    message. If there is nothing to go on, the first question is "What do you want to end up with?". When the answers
    are in, have an agent write or update `REQUIREMENTS.md`: goal, definition of done, in scope, out of scope,
    constraints, and open questions. Mark anything taken from existing files as such.
-3. **Plan with another agent.** Spawn a separate planning agent on Sonnet. Give it `REQUIREMENTS.md` and the
+3. **Plan with another agent.** Spawn a separate planning agent on the user's standing model rule if there is one
+   (check memory), otherwise on Sonnet. Give it `REQUIREMENTS.md` and the
    report from step 1. It writes `PLAN.md`: the end goal, then many small steps that lead to it. Each step has:
    an ID, one clear outcome, the files or resource it touches, the steps it depends on, and a check that shows it
    is done. A step should be small enough for one agent to finish in one short run; split any step that has an
@@ -63,12 +68,14 @@ If requirements change later, send the change to a planning agent to update `PLA
 
 ## 2. Load the tools first
 
-Task tools (TaskCreate, TaskUpdate, TaskList), SendMessage and Agent may be deferred. Load everything you expect
-to need in one `ToolSearch` call, for example `select:TaskCreate,TaskUpdate,TaskList,SendMessage,Agent`. If
-SendMessage is not available, tell the user that steering running agents is not possible in this version.
+Task tools (TaskCreate, TaskUpdate, TaskList, TaskGet), SendMessage and Agent may be deferred. Load everything you
+expect to need in one `ToolSearch` call, for example `select:TaskCreate,TaskUpdate,TaskList,TaskGet,SendMessage,Agent`.
+If SendMessage is not available, tell the user that steering running agents is not possible in this version.
 
-Some Claude Code versions have no task tools. If the search does not return them, keep the user's task list in
-`QUESTIONS.md` in the working directory, with the same rules as section 4, and tell the user where it is.
+An empty or partial result is not proof that there are no task tools. Check the deferred tool list in the system
+messages for TaskCreate, TaskUpdate, TaskList and TaskGet, and run `ToolSearch` again with those names before falling
+back. Only if they are not in that list either, keep the user's task list in `QUESTIONS.md` in the working directory,
+with the same rules as section 4, and tell the user where it is.
 
 ## 3. Classify every user message at once
 
@@ -92,8 +99,11 @@ choices to make, approvals, and actions only they can take. **Never put agent wo
 Each item goes through three stages:
 
 1. **Open.** Create it the moment you need something from the user. Write it as a question that makes sense on its
-   own ("Should the export be CSV or Excel?"). Also ask it in your message. If the bug-me-not skill
-   (`skills/bug-me-not/SKILL.md`) is in use, sort the question with it first and add only what it leaves for the user.
+   own ("Should the export be CSV or Excel?"). Give it a short ID: Q1, Q2, Q3 and so on. IDs are never renumbered or
+   reused in a session. Start the item's subject with the ID ("Q2: CSV or Excel?"), and show the ID every time the
+   question appears in chat, `PLAN.md` or notes. The user answers by ID. Also ask it in your message. If the
+   bug-me-not skill (`skills/bug-me-not/SKILL.md`) is in use, sort the question with it first and add only what it
+   leaves for the user.
 2. **Checked off.** As soon as the user answers, mark it completed, record the answer in `PLAN.md` on the steps it
    affects, and pass it to the agent doing that work.
 3. **Removed.** When the sub-agent finishes the work that depended on the answer, delete the item (TaskUpdate with
@@ -139,8 +149,8 @@ tell it to stop and release anything it owns (a file region, a resource), and sp
 its final report. Put that report in the new brief, saying which of its edits to keep or revert. Say in `PLAN.md`
 and in your report to the user which steps went to Sonnet and why. Go back to Haiku for the next newly spawned
 step; a step that started on Sonnet, or was bumped before, stays on Sonnet. A step that clearly needs reasoning
-across many files may start on Sonnet; note why in `PLAN.md`. The planning agent always runs on Sonnet, and so do
-the judges and the arbitrator of the bug-me-not skill.
+across many files may start on Sonnet; note why in `PLAN.md`. The planning agent runs on the user's standing model
+rule if there is one, otherwise on Sonnet, and so do the judges and the arbitrator of the bug-me-not skill.
 
 A user correction of the approach is not a failure; send it to the same agent (section 3). An attempt fails when
 the agent reports failure, or when its claimed fix is still wrong after one correction (section 8). After two
