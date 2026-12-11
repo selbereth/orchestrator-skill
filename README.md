@@ -25,20 +25,17 @@ git clone https://github.com/selbereth/orchestrator-skill ~/.claude/skills/orche
 - Type `/orchestrator`, or say something like "keep this thread open for me and spawn agents to do the work".
 - On start up it reads what is already there, asks you only what is missing, has a planning agent write `PLAN.md` as
   many small steps, and runs the ready ones in parallel.
-- Your task list holds only your questions and actions. An item is checked off when you answer, and removed when the
-  work that needed the answer is finished.
+- Your task list holds only your questions and actions. An item is checked off when you answer, and removed once your
+  answer is in and the work matches it.
 - Ask "what's outstanding?" at any time for an answer taken from the plan.
 - Say "loop", "keep going" or "work through the backlog" to start continuous mode: it works through the plan
   on its own, adds whatever agents find, and runs discovery rounds when the list is empty. It pauses to check in
   when two discovery rounds in a row find nothing new, or when what is left is minor (the long tail).
 - Say "stop looping" (or just "stop" while looping) to end the loop but keep the orchestrator.
 - Say "stop orchestrating" to end it. Running agents stop at a safe point and you get a summary of what is still open.
-
-## Guess mode
-
-Type `/orchestrator:guess` (plugin install). It works like the orchestrator but never waits for you: an agent guesses
-the answer to each question and work continues on that guess. Answer whenever you like and your answer replaces it.
-It still waits for you before anything that cannot be undone.
+- Say "orchestrate and finish without waiting for input" to have questions guessed instead of waited on. An agent
+  guesses the answer to each question and work continues on that guess. Answer by question ID whenever you like and
+  your answer replaces the guess. Anything that cannot be undone, and anything only you can do, still waits for you.
 
 ## Bug-me-not
 
@@ -76,7 +73,6 @@ Every decision it took without you is listed in the closing summary, so you can 
 | `SKILL.md` | The skill itself: start up, role, message routing, task-list rules, briefs, models, reporting, anti-patterns, continuous mode. |
 | `references/agent-prompt-template.md` | Fill-in template for agent briefs. |
 | `references/exclusive-resource-protocol.md` | One-owner rules, queueing, handoff messages, deadlock handling. |
-| `skills/guess/SKILL.md` | Guess mode: the differences from the orchestrator when it never waits for answers. |
 | `skills/bug-me-not/SKILL.md` | Bug-me-not: three tiers for questions, the judge panel, the arbitrator, and reporting. |
 
 ## Requirements and limits

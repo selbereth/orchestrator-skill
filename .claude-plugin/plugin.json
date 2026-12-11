@@ -6,7 +6,6 @@
   },
   "skills": [
     "./",
-    "./skills/guess",
     "./skills/bug-me-not"
   ]
 }
